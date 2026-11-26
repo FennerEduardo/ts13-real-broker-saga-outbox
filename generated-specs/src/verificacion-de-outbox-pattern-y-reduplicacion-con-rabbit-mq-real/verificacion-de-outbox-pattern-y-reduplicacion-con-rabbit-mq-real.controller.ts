@@ -1,35 +1,73 @@
-import { Body, Controller, Headers, HttpException, HttpStatus, Inject, Param, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpException, HttpStatus, Inject, NotFoundException, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import { CommandService } from '../runtime/command-service';
+import type { Caller } from '../runtime/contract';
 import { DomainValidationError } from './domain/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real.aggregate';
-import { JwtTenantGuard } from '../auth/jwt-tenant.guard';
+import { JwtTenantGuard, OptionalJwtTenantGuard } from '../auth/jwt-tenant.guard';
 
 const STATUS = { created: HttpStatus.ACCEPTED, replayed: HttpStatus.OK, 'in-progress': HttpStatus.CONFLICT } as const;
 
+type AuthenticatedRequest = { tenantId: string; caller?: Caller };
+
+/** Domain errors as HTTP: 403 for a missing role, 422 (with the fields) for a broken rule. By name: every feature's domain module declares its own classes. */
+export function httpError(err: unknown): unknown {
+  const name = (err as Error)?.name;
+  if (name === 'ForbiddenError') return new HttpException((err as Error).message, HttpStatus.FORBIDDEN);
+  if (err instanceof DomainValidationError || name === 'DomainValidationError') {
+    const errors = (err as { errors?: unknown }).errors;
+    return new HttpException({ statusCode: 422, message: (err as Error).message, ...(errors ? { errors } : {}) }, HttpStatus.UNPROCESSABLE_ENTITY);
+  }
+  return err;
+}
+
 // ghk:implements VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal
 @Controller('api/v1/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real')
-@UseGuards(JwtTenantGuard)
 export class VerificacionDeOutboxPatternYReduplicacionConRabbitMqRealController {
   constructor(@Inject(CommandService) private readonly commands: CommandService) {}
 
+  /** GET /api/v1/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real?field=value&page=1&size=20: the tenant's Verificación de Outbox Pattern y Reduplicación con RabbitMQ Real aggregates (the List queries of the feature). */
+  @Get()
+  @UseGuards(JwtTenantGuard)
+  async list(@Query() query: Record<string, string>, @Req() req: AuthenticatedRequest) {
+    const { page, size, ...filters } = query ?? {};
+    try {
+      return await this.commands.list(req.tenantId, 'VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal', filters, Number(page ?? 1), Number(size ?? 20), req.caller);
+    } catch (err) {
+      throw httpError(err);
+    }
+  }
+
+  /** GET /api/v1/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real/:id: one Verificación de Outbox Pattern y Reduplicación con RabbitMQ Real (the Get query of the feature). */
+  @Get(':id')
+  @UseGuards(JwtTenantGuard)
+  async get(@Param('id') id: string, @Req() req: AuthenticatedRequest) {
+    let item;
+    try {
+      item = await this.commands.get(req.tenantId, 'VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal', id, req.caller);
+    } catch (err) {
+      throw httpError(err);
+    }
+    if (!item) throw new NotFoundException(`VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal ${id} was not found`);
+    return item;
+  }
+
   /** POST /api/v1/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real/:id/:command (process_verificacion_de_outbox_pattern_y_reduplicacion_con_rabbit_mq_real) */
   @Post(':id/:command')
+  @UseGuards(JwtTenantGuard)
   async handle(
     @Param('id') id: string,
     @Param('command') command: string,
     @Body() payload: Record<string, unknown> | undefined,
     @Headers('idempotency-key') idempotencyKey: string | undefined,
     @Headers('traceparent') traceparent: string | undefined,
-    @Req() req: { tenantId: string },
+    @Req() req: AuthenticatedRequest,
     @Res({ passthrough: true }) res: { status(code: number): unknown }
   ) {
     try {
-      const result = await this.commands.handle({ tenantId: req.tenantId, aggregateType: 'VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal', aggregateId: id, command, payload: payload ?? {}, idempotencyKey, traceparent });
+      const result = await this.commands.handle({ tenantId: req.tenantId, aggregateType: 'VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal', aggregateId: id, command, payload: payload ?? {}, idempotencyKey, traceparent, caller: req.caller });
       res.status(STATUS[result.status]);
       return result;
     } catch (err) {
-      // By name: every feature's domain module declares its own DomainValidationError class.
-      if (err instanceof DomainValidationError || (err as Error)?.name === 'DomainValidationError') throw new HttpException((err as Error).message, HttpStatus.UNPROCESSABLE_ENTITY);
-      throw err;
+      throw httpError(err);
     }
   }
 }
