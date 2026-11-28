@@ -21,7 +21,8 @@ describe('VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal HTTP applicat
   const PAYLOAD: Record<string, unknown> = {};
   const REQUIRED: string[] = [];
   const COMMAND_ROLES: string[] = [];
-  const token = (claims: Record<string, unknown>) => `Bearer ${signJwt({ roles: ROLES, ...claims }, SECRET)}`;
+  // A subject too: the features with @owner give what a caller creates to its `sub`.
+  const token = (claims: Record<string, unknown>) => `Bearer ${signJwt({ sub: 'it-user', roles: ROLES, ...claims }, SECRET)}`;
   const post = (path: string, headers: Record<string, string>, body: unknown = PAYLOAD) =>
     fetch(`${base}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
   const get = (path: string, headers: Record<string, string>) => fetch(`${base}${path}`, { headers });
@@ -91,6 +92,7 @@ describe('VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal HTTP applicat
     const res = await post(`/api/v1/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real/${randomUUID()}/process_verificacion_de_outbox_pattern_y_reduplicacion_con_rabbit_mq_real`, { authorization: token({ [TENANT_CLAIM]: tenant, roles: [] }) });
     expect(res.status).toBe(403);
   });
+
 
   it('reports liveness and database readiness without a token', async () => {
     expect((await fetch(`${base}/health`)).status).toBe(200);
