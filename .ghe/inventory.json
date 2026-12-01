@@ -1,14 +1,14 @@
 {
   "version": "2",
-  "cliVersion": "3.6.0",
+  "cliVersion": "3.7.0",
   "features": {
     "features/real_broker_outbox.feature": {
       "checksum": "2199050d8c7472e0ce8a75bbeb77f1da2031edfd113cc2a25b650ed879e268f4",
       "contracts": {
-        "contracts/real-broker-outbox/ADR-VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal.md": "51c8fbede9a49193d7e4bdac4436c085ab5720bcfab2735267e584321ce38117",
+        "contracts/real-broker-outbox/ADR-VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal.md": "0faec1e9ffff4af7a37260709e48a5ea97029c4ee5cdccf992e51c6c5484f755",
         "contracts/real-broker-outbox/openapi.json": "0687ddf51a355f1b44c7bc0b0837dd4bcd00ce6cc8d6366cdcd9a8e65f65acd1",
         "openapi.json": "d3ad8590520628a54ebfda0a6bb68324d6dabc0c3967effc9d9384b2081ef321",
-        "contracts.ts": "f705a990618e40024f532a1b76a7e9ce05b3f8f0ee809b5dc4a892a4d86cedcc",
+        "contracts.ts": "8c7f29470791d5fa5aaa9c8494e8e86de8e01553bdc562885989cc79cf389773",
         "contracts/real-broker-outbox/asyncapi.json": "51754a3c46ff67410ac876b8c8241c173ed41ccef95c612443af03bb4d4a6edc",
         "asyncapi.json": "a0d7e97ade81eb4d270a64a0ec4d739e1ac92d9854903201d772f34c418170c9"
       }
@@ -32,9 +32,9 @@
     {
       "filePath": "ADR-001-architecture-decisions.md",
       "type": "other",
-      "checksum": "51c8fbede9a49193d7e4bdac4436c085ab5720bcfab2735267e584321ce38117",
+      "checksum": "0faec1e9ffff4af7a37260709e48a5ea97029c4ee5cdccf992e51c6c5484f755",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-01T23:27:56.769Z"
     },
     {
       "filePath": "asyncapi.json",
@@ -46,16 +46,16 @@
     {
       "filePath": "contracts.ts",
       "type": "contract",
-      "checksum": "f705a990618e40024f532a1b76a7e9ce05b3f8f0ee809b5dc4a892a4d86cedcc",
+      "checksum": "8c7f29470791d5fa5aaa9c8494e8e86de8e01553bdc562885989cc79cf389773",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-28T09:47:48.697Z"
+      "generatedAt": "2026-12-01T23:27:56.769Z"
     },
     {
       "filePath": "contracts/real-broker-outbox/ADR-VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal.md",
       "type": "other",
-      "checksum": "51c8fbede9a49193d7e4bdac4436c085ab5720bcfab2735267e584321ce38117",
+      "checksum": "0faec1e9ffff4af7a37260709e48a5ea97029c4ee5cdccf992e51c6c5484f755",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-01T23:27:56.769Z"
     },
     {
       "filePath": "contracts/real-broker-outbox/asyncapi.json",
@@ -81,16 +81,16 @@
     {
       "filePath": "docker-compose.yml",
       "type": "config",
-      "checksum": "e3e1bec8682b15a3dbf46ccb9949e8724f947666fa2f981e6a2c94b95e1ead1c",
+      "checksum": "e69f768a5968091b35742515ba89b255209f12ca409ef09dc68be2d4895b5baa",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-03T13:49:01.242Z"
+      "generatedAt": "2026-12-01T23:27:56.769Z"
     },
     {
       "filePath": "Dockerfile",
       "type": "test",
-      "checksum": "ee4ab0da1eef85e8a03bfda1172eae71a3483c61570b2becb026289f0bac88f2",
+      "checksum": "0ac2d2526508f4420bc0342216212efe53888fc70e4824a5f768c20d263b635f",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-01T23:27:56.769Z"
     },
     {
       "filePath": "features/real_broker_outbox.feature",
@@ -193,9 +193,9 @@
     {
       "filePath": "src/http/problem.ts",
       "type": "test",
-      "checksum": "d2f6bf753cb80ca679f7980fd16ab49c8d6744357e46befee0f04871aabe0b9d",
+      "checksum": "55cf11a8edaa4decebe93c346c18449ad2c7714e5362c70cf3f7daba60fb89e4",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-28T09:47:48.697Z"
+      "generatedAt": "2026-12-01T23:27:56.769Z"
     },
     {
       "filePath": "src/infrastructure/multitenancy/tenant.storage.ts",
