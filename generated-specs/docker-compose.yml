@@ -1,4 +1,4 @@
-version: '3.8'
+name: real-event-broker-saga-outbox
 
 services:
   # Host Environment SDK Isolation Sandbox

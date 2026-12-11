@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "cliVersion": "3.7.0",
+  "cliVersion": "3.8.0",
   "features": {
     "features/real_broker_outbox.feature": {
       "checksum": "2199050d8c7472e0ce8a75bbeb77f1da2031edfd113cc2a25b650ed879e268f4",
@@ -8,7 +8,7 @@
         "contracts/real-broker-outbox/ADR-VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal.md": "0faec1e9ffff4af7a37260709e48a5ea97029c4ee5cdccf992e51c6c5484f755",
         "contracts/real-broker-outbox/openapi.json": "f4ccc18c96c7de343afc312e3e0bf8471e22bb743c73c0d48c8b1a9fbfeab514",
         "openapi.json": "23a41a09c8020287ec4cd6b2929bda83521378f4e52a1288019a6d03af4931bc",
-        "contracts.ts": "8c7f29470791d5fa5aaa9c8494e8e86de8e01553bdc562885989cc79cf389773",
+        "contracts.ts": "b51b3c654cff59e72845bc035be56e3c996f1efff04ffe6c4cdff859c3841056",
         "contracts/real-broker-outbox/asyncapi.json": "51754a3c46ff67410ac876b8c8241c173ed41ccef95c612443af03bb4d4a6edc",
         "asyncapi.json": "a0d7e97ade81eb4d270a64a0ec4d739e1ac92d9854903201d772f34c418170c9"
       }
@@ -46,9 +46,9 @@
     {
       "filePath": "contracts.ts",
       "type": "contract",
-      "checksum": "8c7f29470791d5fa5aaa9c8494e8e86de8e01553bdc562885989cc79cf389773",
+      "checksum": "b51b3c654cff59e72845bc035be56e3c996f1efff04ffe6c4cdff859c3841056",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-12-01T23:27:56.769Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "contracts/real-broker-outbox/ADR-VerificacionDeOutboxPatternYReduplicacionConRabbitMqReal.md",
@@ -81,9 +81,9 @@
     {
       "filePath": "docker-compose.yml",
       "type": "config",
-      "checksum": "e69f768a5968091b35742515ba89b255209f12ca409ef09dc68be2d4895b5baa",
+      "checksum": "3c97da315fc18e5dc771b39dfa42a29e1670bdb4b3fae1df10c6c0e8da99f89f",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-12-01T23:27:56.769Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "Dockerfile",
@@ -130,9 +130,9 @@
     {
       "filePath": "package.json",
       "type": "config",
-      "checksum": "f0df2c550f681c5a6fa4c4a03d143554f79ae0a5ec44a699af48c2748ce8a2eb",
+      "checksum": "76003ec6e34fdf28e8083c3755e32fba06e8dea20f1b76d68348ff6e02e1bb88",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-28T09:47:48.697Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "prisma/schema.prisma",
@@ -142,32 +142,18 @@
       "generatedAt": "2026-11-03T13:49:01.242Z"
     },
     {
-      "filePath": "prompts/backend-agent.md",
+      "filePath": "prompts/real-broker-outbox/brief.md",
       "type": "prompt",
-      "checksum": "b43c3356a44dfb62f23a921f1fcf2a021c89ca0115b7354f6d24700ce957deb6",
+      "checksum": "712d79375a3a617ccb26c8c924d9ddbbdb18aa351fd09b7497f741855bb5bd7a",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
-    },
-    {
-      "filePath": "prompts/domain-agent.md",
-      "type": "prompt",
-      "checksum": "78c10dda24f8d73d46612367a2abaa8fec3dda4b818ab3b27af2ddc999072069",
-      "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
-    },
-    {
-      "filePath": "prompts/qa-agent.md",
-      "type": "prompt",
-      "checksum": "950ffecdb6a023d04308bd8b6eb0bd8dcea55120949ac3ecb8c5fa0daa815182",
-      "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "seed.sql",
       "type": "fixture",
-      "checksum": "e344dadd3d4b889d8ce58646fc5613196f3aad1aa77d5da86322384f084b0fdd",
+      "checksum": "26297b37d752444e2c1bbb4310c23cad13c24c49b8ed6f05cb77885dcc39813c",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "src/app.module.ts",
@@ -235,9 +221,9 @@
     {
       "filePath": "src/runtime/command-service.ts",
       "type": "test",
-      "checksum": "0ab88359ae3b64994d6cfcf07cd39c5fd7eb93b210afbbbc41bf81cbb3d25634",
+      "checksum": "8bc965e03afa21337f42fdfa5b008040948ddab8be87f3b0082be5617e19c000",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-28T09:47:48.697Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "src/runtime/contract.ts",
@@ -347,16 +333,16 @@
     {
       "filePath": "test/integration/runtime.int-spec.ts",
       "type": "test",
-      "checksum": "d38eb17ef04e6d5bbd1cd0d46757839d85307c1e325d22106354aed37843f1bc",
+      "checksum": "82d37b16c312583ba7fb469c591e6152a676970ea96dccc467f42811c6c5eb73",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-28T09:47:48.697Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "test/integration/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real.http.int-spec.ts",
       "type": "test",
-      "checksum": "4ed640ece796e626fae9cc4c219d5b714e96c8894b6c1ea0d08bf67ac5d8033f",
+      "checksum": "b30114e951c503f737d75a42cba97ea046bfbf65beb8ad2616aa1e6e70c6b090",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-11-28T09:47:48.697Z"
+      "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
       "filePath": "test/steps/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real.steps.ts",
