@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/gherkin-ai@3.8/schemas/state/inventory.schema.json",
   "version": "2",
   "cliVersion": "3.8.0",
   "features": {
@@ -18,9 +19,9 @@
     {
       "filePath": ".dockerignore",
       "type": "test",
-      "checksum": "24a2d166089e691663ae1f8440d87dcff0d08b861e09b4becd5d1c8d048c8fae",
+      "checksum": "3fdcf0bac93d478fd1de4f893fbd3e6d61935d5a4e0bbe39232f6f5c0d83e34c",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-16T03:44:31.926Z"
     },
     {
       "filePath": ".env.example",
@@ -144,9 +145,9 @@
     {
       "filePath": "prompts/real-broker-outbox/brief.md",
       "type": "prompt",
-      "checksum": "712d79375a3a617ccb26c8c924d9ddbbdb18aa351fd09b7497f741855bb5bd7a",
+      "checksum": "125b5b594a38105749577031f7aff2ec037153a1310984e612f8568063138a1c",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-12-11T01:42:53.957Z"
+      "generatedAt": "2026-12-16T03:44:31.926Z"
     },
     {
       "filePath": "seed.sql",
@@ -345,11 +346,18 @@
       "generatedAt": "2026-12-11T01:42:53.957Z"
     },
     {
+      "filePath": "test/steps/ghk-api.ts",
+      "type": "test",
+      "checksum": "11804db5f5dc457f9ce13004e3d388297507036ba8d60db68c6b1ad358c4aa77",
+      "feature": "features/real_broker_outbox.feature",
+      "generatedAt": "2026-12-16T03:44:31.926Z"
+    },
+    {
       "filePath": "test/steps/verificacion-de-outbox-pattern-y-reduplicacion-con-rabbit-mq-real.steps.ts",
       "type": "test",
-      "checksum": "892ff28e7ace19413ca48e0c0cfcc901ad13e988c99005140553bea35a8eea7e",
+      "checksum": "44fd54ee0275831bcf110cf3a038ef6677e65d8e154f9d83068bf33d6e380d50",
       "feature": "features/real_broker_outbox.feature",
-      "generatedAt": "2026-10-25T05:42:54.558Z"
+      "generatedAt": "2026-12-16T03:44:31.926Z"
     },
     {
       "filePath": "tsconfig.build.json",
